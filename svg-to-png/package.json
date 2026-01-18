@@ -1,0 +1,35 @@
+{
+  "name": "svg-to-png-skill",
+  "version": "1.0.0",
+  "description": "Professional SVG to PNG conversion tool",
+  "main": "scripts/convert.js",
+  "scripts": {
+    "convert": "node scripts/convert.js",
+    "generate-icons": "node scripts/generate-icons.js",
+    "test": "node scripts/convert.js examples/test.svg test-output.png --width 512 --height 512",
+    "test:verbose": "node scripts/convert.js examples/test.svg test-output.png --width 512 --height 512 --verbose",
+    "test:logo": "node scripts/convert.js examples/logo.svg logo-output.png --scale 2",
+    "test:batch": "node scripts/convert.js ./examples ./test-output --scale 2",
+    "help": "node scripts/convert.js --help",
+    "example:favicons": "node scripts/generate-icons.js examples/logo.svg ./output-favicons 16 32 180 192",
+    "example:icons": "node scripts/generate-icons.js examples/logo.svg ./output-icons 64 128 256 512",
+    "clean": "rm -rf test-output.png logo-output.png ./test-output ./output-*"
+  },
+  "keywords": [
+    "svg",
+    "png",
+    "convert",
+    "image",
+    "sharp"
+  ],
+  "author": "OpenCode",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^11.1.0",
+    "glob": "^10.3.10",
+    "sharp": "^0.33.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
